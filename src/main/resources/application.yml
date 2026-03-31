@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: ingredient-scanner-api
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/ingredientscanner}
+      database: ${MONGODB_DATABASE:ingredientscanner}
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /
+
+# External API base URLs
+app:
+  external:
+    openfoodfacts:
+      base-url: https://world.openfoodfacts.org
+    openbeautyfacts:
+      base-url: https://world.openbeautyfacts.org
+    gemini:
+      base-url: https://generativelanguage.googleapis.com
+      model: gemini-2.5-flash
+
+logging:
+  level:
+    com.scanner.product: DEBUG
+    org.springframework.web.client: DEBUG
